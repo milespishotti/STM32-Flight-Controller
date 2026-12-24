@@ -11,3 +11,7 @@ Release/
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# MATLAB .asv files
+*.asv

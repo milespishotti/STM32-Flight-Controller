@@ -388,7 +388,8 @@ int main(void)
                       motor_output.m1,
                       motor_output.m2,
                       motor_output.m3,
-                      motor_output.m4);
+                      motor_output.m4
+                      );
           }
           else
           {

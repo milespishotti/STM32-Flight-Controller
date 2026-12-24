@@ -40,9 +40,9 @@ void FlightController_Init(void)
     };
 
     yaw_rate_pid = (PID_Controller) {
-                .kp = 0.5f,
+                .kp = 0.6f,
                 .ki = 0.0f,
-                .kd = 0.0f,
+                .kd = 0.1f,
                 .previous_error = 0.0f,
                 .integral = 0.0f,
     };
