@@ -40,6 +40,14 @@ typedef struct
     float yaw_i_term;
     float yaw_d_term;
 
+    float gyro_x;
+    float gyro_y;
+    float gyro_z;
+
+    float accel_x;
+    float accel_y;
+    float accel_z;
+
     uint16_t throttle;
 
     uint16_t motor1;

@@ -100,6 +100,7 @@ void Logger_ProcessData(void)
     const char *header =
         "timestamp_ms,roll_measured,pitch_measured,yaw_rate_measured,"
         "roll_setpoint,pitch_setpoint,yaw_rate_setpoint,"
+        "gyro_x,gyro_y,gyro_z,accel_x,accel_y,accel_z,"
         "roll_correction,roll_p_term,roll_i_term,roll_d_term,"
         "pitch_correction,pitch_p_term,pitch_i_term,pitch_d_term,"
         "yaw_rate_correction,yaw_p_term,yaw_i_term,yaw_d_term,"
@@ -126,6 +127,8 @@ void Logger_ProcessData(void)
            "%lu,"
            "%.2f,%.2f,%.2f,"
            "%.2f,%.2f,%.2f,"
+           "%.2f,%.2f,%.2f,"
+           "%.3f,%.3f,%.3f,"
            "%.2f,%.2f,%.2f,%.2f,"
            "%.2f,%.2f,%.2f,%.2f,"
            "%.2f,%.2f,%.2f,%.2f,"
@@ -141,6 +144,14 @@ void Logger_ProcessData(void)
            log_buffer[i].roll_setpoint,
            log_buffer[i].pitch_setpoint,
            log_buffer[i].yaw_rate_setpoint,
+
+           log_buffer[i].gyro_x,
+           log_buffer[i].gyro_y,
+           log_buffer[i].gyro_z,
+
+           log_buffer[i].accel_x,
+           log_buffer[i].accel_y,
+           log_buffer[i].accel_z,
 
            log_buffer[i].roll_correction,
            log_buffer[i].roll_p_term,

@@ -40,7 +40,7 @@ for b = 1:length(files)
             copyfile(source_file, destination_file);
             fprintf("Copied: %s\n", saved_name);
 
-            [result, count, edges] = analyze_log(destination_file);
+            [result, count, edges, channels] = analyze_log(destination_file);
 
             summary_folder = "C:\Users\miles\OneDrive\Documents\STM32 Projects\STM32_Flight_Controller\analysis\noise_analysis_logs";
 
@@ -57,9 +57,8 @@ for b = 1:length(files)
 
                 low = edges(i);
                 n = count(i);
-                noise = result(i);
 
-                row = table(saved_name, low, n, noise);
+                row = [table(saved_name, low, n), array2table(result(i,:), "VariableNames", channels)];
                 summary = [summary; row];
 
             end

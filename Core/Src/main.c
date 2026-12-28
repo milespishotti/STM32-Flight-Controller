@@ -227,7 +227,7 @@ int main(void)
 
   Safety_Init();
 
-//  bool was_requested = false;
+  bool was_requested = false;
 
 //
   /*
@@ -409,6 +409,15 @@ int main(void)
               .pitch_measured = pitch,
               .yaw_rate_measured = correctedGz,
 
+              .gyro_x = Gx,
+              .gyro_y = Gy,
+              .gyro_z = Gz,
+
+              .accel_x = Ax,
+              .accel_y = Ay,
+              .accel_z = Az,
+
+
               .roll_setpoint = setpoints->roll_setpoint,
               .pitch_setpoint = setpoints->pitch_setpoint,
               .yaw_rate_setpoint = setpoints->yaw_rate_setpoint,
@@ -428,6 +437,7 @@ int main(void)
               .yaw_p_term = controller_output->yaw_p_term,
               .yaw_i_term = controller_output->yaw_i_term,
               .yaw_d_term = controller_output->yaw_d_term,
+
 
               .throttle = setpoints->throttle,
 
@@ -449,33 +459,33 @@ int main(void)
           current_armed = flight_data.armed;
           current_throttle = flight_data.throttle;
 
-
-          if ((current_armed == true) && (current_throttle >= 550))
-          {
-              Logger_ReceiveData(&flight_data);
-          }
-
-          if ((current_armed == false) && (was_armed == true))
-                    {
-                        log_flush_requested = true;
-                        printf("DISARM EDGE DETECTED\r\n");
-                    }
-
-
-          // This changes the write threshold to whenever it is armed instead of throttle minimum, useful for debugging startup errors
-
-//          if (flight_data.arm_requested == true)
+//
+//          if ((current_armed == true) && (current_throttle >= 550))
 //          {
 //              Logger_ReceiveData(&flight_data);
 //          }
 //
-//          if ((was_requested == true) && (flight_data.arm_requested == false))
-//          {
-//              log_flush_requested = true;
-//              printf("DISARM EDGE DETECTED\r\n");
-//          }
+//          if ((current_armed == false) && (was_armed == true))
+//                    {
+//                        log_flush_requested = true;
+//                        printf("DISARM EDGE DETECTED\r\n");
+//                    }
 
-//          was_requested = flight_data.arm_requested;
+
+          // This changes the write threshold to whenever it is armed instead of throttle minimum, useful for debugging startup errors
+
+          if (flight_data.arm_requested == true)
+          {
+              Logger_ReceiveData(&flight_data);
+          }
+
+          if ((was_requested == true) && (flight_data.arm_requested == false))
+          {
+              log_flush_requested = true;
+              printf("DISARM EDGE DETECTED\r\n");
+          }
+
+          was_requested = flight_data.arm_requested;
 
 
 

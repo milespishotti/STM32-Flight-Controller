@@ -15,3 +15,7 @@ Thumbs.db
 
 # MATLAB .asv files
 *.asv
+
+
+# Windows shortcuts (paths are specific to my PC)
+*.lnk
