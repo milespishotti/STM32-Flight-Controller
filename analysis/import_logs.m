@@ -16,15 +16,29 @@ for b = 1:length(files)
     source_file = fullfile(source_folder, name);
     destination_file = fullfile(destination_folder, name);
 
-    exists = isfile(destination_file);
+    k = 2;
 
+
+    while (isfile(destination_file)) && (~isequal(fileread(destination_file), fileread(source_file)))
+
+        [~, base, ext] = fileparts(name);
+        candidate = base + "_" + k + ext;
+        destination_file = fullfile(destination_folder, candidate);
+        k = k + 1;
+
+    end
+
+    [~, base, ext] = fileparts(destination_file);
+    saved_name = base + ext;
+
+    exists = isfile(destination_file);
 
 
     if ~exists
 
         try
             copyfile(source_file, destination_file);
-            fprintf("Copied: %s\n", name);
+            fprintf("Copied: %s\n", saved_name);
 
             [result, count, edges] = analyze_log(destination_file);
 
@@ -45,7 +59,7 @@ for b = 1:length(files)
                 n = count(i);
                 noise = result(i);
 
-                row = table(name, low, n, noise);
+                row = table(saved_name, low, n, noise);
                 summary = [summary; row];
 
             end
@@ -54,7 +68,7 @@ for b = 1:length(files)
 
 
         catch err
-            fprintf("Skipped: %s: %s\n", name, err.message);
+            fprintf("Skipped: %s: %s\n", saved_name, err.message);
         end
 
 
