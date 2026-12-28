@@ -226,6 +226,9 @@ int main(void)
   CRSF_Init();
 
   Safety_Init();
+
+//  bool was_requested = false;
+
 //
   /*
    * Establish an initial attitude before starting the control timer.
@@ -277,6 +280,9 @@ int main(void)
   uint16_t current_throttle = 0;
 
   bool log_flush_requested = false;
+
+
+  int test_counter = 0;
 
   /* End of Real Init Sequence */
 
@@ -443,16 +449,35 @@ int main(void)
           current_armed = flight_data.armed;
           current_throttle = flight_data.throttle;
 
+
           if ((current_armed == true) && (current_throttle >= 550))
           {
               Logger_ReceiveData(&flight_data);
           }
 
           if ((current_armed == false) && (was_armed == true))
-          {
-              log_flush_requested = true;
-              printf("DISARM EDGE DETECTED\r\n");
-          }
+                    {
+                        log_flush_requested = true;
+                        printf("DISARM EDGE DETECTED\r\n");
+                    }
+
+
+          // This changes the write threshold to whenever it is armed instead of throttle minimum, useful for debugging startup errors
+
+//          if (flight_data.arm_requested == true)
+//          {
+//              Logger_ReceiveData(&flight_data);
+//          }
+//
+//          if ((was_requested == true) && (flight_data.arm_requested == false))
+//          {
+//              log_flush_requested = true;
+//              printf("DISARM EDGE DETECTED\r\n");
+//          }
+
+//          was_requested = flight_data.arm_requested;
+
+
 
           was_armed = current_armed;
 
@@ -460,6 +485,24 @@ int main(void)
 
 
           HAL_GPIO_WritePin(GPIOC, GPIO_PIN_10, GPIO_PIN_RESET);
+
+//
+//          if (test_counter == 9)
+//          {
+//              printf("R: %f, P: %f, Y: %f\r\n", flight_data.roll_measured, flight_data.pitch_measured, flight_data.yaw_rate_measured);
+//              printf("R: %f, P: %f, Y: %f, T: %u, V: %d, AR: %d, A: %d\r\n",
+//                      flight_data.roll_setpoint, flight_data.pitch_setpoint, flight_data.yaw_rate_setpoint, flight_data.throttle, flight_data.receiver_valid,
+//                      flight_data.arm_requested, flight_data.armed
+//                      );
+//              test_counter = 0;
+//          }
+//          else
+//          {
+//              test_counter++;
+//          }
+
+
+
       }
 
 

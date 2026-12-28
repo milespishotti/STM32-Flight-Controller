@@ -8,7 +8,7 @@
 
 #include "Safety.h"
 
-#define ARMING_THROTTLE_THRESHOLD 65
+#define ARMING_THROTTLE_THRESHOLD 80
 
 
 static bool armed;

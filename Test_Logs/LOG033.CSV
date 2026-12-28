@@ -1,0 +1,6 @@
+timestamp_ms,roll_measured,pitch_measured,yaw_rate_measured,roll_setpoint,pitch_setpoint,yaw_rate_setpoint,roll_correction,pitch_correction,yaw_rate_correction,throttle,motor1,motor2,motor3,motor4,valid_frame_count,receiver_valid,sensor_valid,arm_requested,armed
+46153,-0.15,-0.28,-0.07,0.00,0.00,0.00,0.15,0.99,0.00,61,61,61,61,61,10178,1,1,1,1
+46160,-0.16,-0.28,-0.02,0.00,0.00,0.00,0.16,1.00,0.00,61,61,61,61,61,10179,1,1,1,1
+46170,-0.17,-0.28,-0.20,0.00,0.00,0.00,0.17,0.98,0.00,61,61,61,61,61,10182,1,1,1,1
+46180,-0.18,-0.27,0.06,0.00,0.00,0.00,0.18,0.96,0.00,61,61,61,61,61,10184,1,1,1,1
+46190,-0.18,-0.27,-0.07,0.00,0.00,0.00,0.00,0.00,0.00,61,61,61,61,61,10187,1,1,0,0
