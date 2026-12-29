@@ -35,6 +35,7 @@
 #define ACCEL_CONFIG (0x1C)
 #define ACCEL_XOUT_H (0x3B)
 #define GYRO_XOUT_H (0x43)
+#define FILTER_CONFIG (0x1A)
 
 float Ax, Ay, Az;
 float Gx, Gy, Gz;
@@ -80,7 +81,7 @@ uint8_t MPU6050_Init(void)
     HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR, PWR_MGMT_1, 1, &Data, 1, 50);
     printf("configured pwrmgmt1\r\n");
 
-    Data = 0x07;
+    Data = 0x00;
     HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR, SMPLRT_DIV, 1, &Data, 1, 50);
     printf("set sample rate to 1 kHz\r\n");
 
@@ -91,6 +92,11 @@ uint8_t MPU6050_Init(void)
     Data = 0x00;
     HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR, ACCEL_CONFIG, 1, &Data, 1, 50);
     printf("config accel max = 2g \r\n");
+
+    Data = 0x03;
+    HAL_I2C_Mem_Write(&hi2c1, MPU6050_ADDR, FILTER_CONFIG, 1, &Data, 1, 50);
+    printf("IMU LPF set to 43 Hz bandwidth w/ 5 ms delay\r\n");
+
 
 
     printf("\r\n");

@@ -11,6 +11,9 @@
 #include <stdbool.h>
 
 #define PITCH_TRIM_DEG 2.5f
+#define ROLL_TRIM_DEG 1.0f
+
+#define INTEGRAL_LIMIT 20.0f
 
 static PID_Output FlightController_Compute(PID_Controller *state, float error, float dt, bool integral_enabled);
 
@@ -25,8 +28,8 @@ void FlightController_Init(void)
 {
     roll_pid = (PID_Controller) {
             .kp = 7.0f,
-            .ki = 1.0f,
-            .kd = 0.20f,
+            .ki = 2.0f,
+            .kd = 0.25f,
             .previous_error = 0.0f,
             .integral = 0.0f,
     };
@@ -34,15 +37,15 @@ void FlightController_Init(void)
     pitch_pid = (PID_Controller) {
                 .kp = 7.0f,
                 .ki = 1.6f,
-                .kd = 0.20f,
+                .kd = 0.25f,
                 .previous_error = 0.0f,
                 .integral = 0.0f,
     };
 
     yaw_rate_pid = (PID_Controller) {
                 .kp = 0.6f,
-                .ki = 0.0f,
-                .kd = 0.1f,
+                .ki = 1.0f,
+                .kd = 0.0f,
                 .previous_error = 0.0f,
                 .integral = 0.0f,
     };
@@ -70,6 +73,14 @@ static PID_Output FlightController_Compute(PID_Controller *state, float error, f
     if (integral_enabled)
     {
         state->integral += error * dt;
+        if (state->integral > INTEGRAL_LIMIT)
+        {
+            state->integral = INTEGRAL_LIMIT;
+        }
+        else if (state->integral < -INTEGRAL_LIMIT)
+        {
+            state->integral = -INTEGRAL_LIMIT;
+        }
     }
     else
     {
@@ -105,12 +116,13 @@ void FlightController_Update(const FlightController_Input *input)
 
     uint16_t throttle = input->throttle;
 
-    if (throttle >= 650)
+    if (throttle >= 600)
     {
         integral_enabled = true;
     }
 
-    float roll_error = input->roll_setpoint - input->roll_measured;
+    float roll_target = input->roll_setpoint + ROLL_TRIM_DEG;
+    float roll_error = roll_target - input->roll_measured;
 
     float pitch_target = input->pitch_setpoint + PITCH_TRIM_DEG;
     float pitch_error = pitch_target - input->pitch_measured;
