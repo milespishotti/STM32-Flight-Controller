@@ -1,0 +1,3 @@
+Drivers/** linguist-vendored
+Middlewares/** linguist-vendored
+*.m linguist-language=MATLAB
